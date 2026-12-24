@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-twilight-950: #120a1f;
+  --color-twilight-900: #1b102e;
+  --color-twilight-800: #2a1842;
+  --color-rose-blush: #f4a7b9;
+  --color-champagne: #f5d393;
+  --color-ivory: #fdf6f0;
+  --color-lavender-mist: #d8c8f5;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: #120a1f;
+  color: #fdf6f0;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Soft enchanted glass panel — single elevation, warm twilight translucency */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(39, 23, 61, 0.72) 0%,
+    rgba(25, 14, 41, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 211, 147, 0.2);
+  box-shadow: 0 24px 60px -18px rgba(7, 3, 15, 0.75);
+}
+
+.glass-surface-soft {
+  background: rgba(34, 19, 54, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 167, 185, 0.18);
+}
+
+/* Luminous glowing CTA button */
+.btn-luminous {
+  background: linear-gradient(135deg, #f5d393 0%, #f4a7b9 55%, #e88ca5 100%);
+  color: #210d2e;
+  box-shadow:
+    0 10px 30px -6px rgba(244, 167, 185, 0.5),
+    0 0 24px rgba(245, 211, 147, 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-luminous:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 16px 38px -6px rgba(244, 167, 185, 0.65),
+    0 0 36px rgba(245, 211, 147, 0.45);
+  filter: brightness(1.05);
+}
+
+.btn-luminous:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-luminous:focus-visible {
+  outline: 2px solid #f5d393;
+  outline-offset: 3px;
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 28px rgba(245, 211, 147, 0.45), 0 0 60px rgba(244, 167, 185, 0.28);
+}
+
+.text-glow-rose {
+  text-shadow: 0 0 26px rgba(244, 167, 185, 0.5), 0 2px 12px rgba(18, 10, 31, 0.6);
+}
+
+/* Aurora drift layers (compositor-only) */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(4%, 2%, 0) scale(1.04);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.98);
+    opacity: 0.6;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes gentleFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.32) rotate(-8deg);
+  }
+}
+
+@keyframes wingFlapRight {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.32) rotate(8deg);
+  }
+}
+
+@keyframes flickerFlame {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: translateX(-50%) scale(0.92, 1.09) rotate(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-50%) scale(1.06, 0.95) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes levelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmerLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes riseBalloon {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes giftShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-4deg) scale(1.04); }
+  45% { transform: rotate(4deg) scale(1.06); }
+  70% { transform: rotate(-2deg) scale(1.03); }
+}
+
+@keyframes pulseAura {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.85;
+  }
+}
+
+@keyframes loadingBar {
+  0% { transform: scaleX(0); }
+  65% { transform: scaleX(0.82); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-aurora-a {
+  animation: auroraDriftA 18s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: auroraDriftB 22s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: gentleFloatAlt 6s ease-in-out infinite;
+}
+
+.animate-wing-left {
+  transform-origin: right center;
+  animation: wingFlapLeft 0.34s ease-in-out infinite;
+}
+
+.animate-wing-right {
+  transform-origin: left center;
+  animation: wingFlapRight 0.34s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flickerFlame 0.9s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3.4s ease-in-out infinite;
+}
+
+.animate-level-enter {
+  animation: levelEnter 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-pop {
+  animation: cardPopIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 3.2s ease-in-out infinite;
+}
+
+.animate-loading-bar {
+  transform-origin: left center;
+  animation: loadingBar 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cursor {
+  animation: blinkCursor 0.9s step-end infinite;
+}
+
+.animate-gift-hover:hover {
+  animation: giftShake 0.55s ease-in-out;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 10, 31, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 167, 185, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 211, 147, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-float,
+  .animate-float-alt,
+  .animate-wing-left,
+  .animate-wing-right,
+  .animate-flame,
+  .animate-twinkle,
+  .animate-pulse-aura,
+  .animate-gift-hover:hover {
+    animation: none !important;
+  }
+}
+
+.perspective-door {
+  perspective: 1400px;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+}
+
+.door-open .door-leaf-left {
+  transform: rotateY(-112deg);
+  filter: brightness(1.15);
+}
+
+.door-open .door-leaf-right {
+  transform: rotateY(112deg);
+  filter: brightness(1.15);
+}
+
+.parchment-paper {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 248, 236, 0.96), rgba(248, 234, 216, 0.97) 65%, rgba(238, 217, 198, 0.98) 100%);
+  color: #311d2e;
+  box-shadow: 0 30px 70px -20px rgba(8, 3, 18, 0.72);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
